@@ -1,7 +1,11 @@
 ---
 import Layout from '../Layout.astro'
+import Banner from '../Banner.astro'
+import s13 from '../assets/stock/s13.jpg'
+import s1 from '../assets/stock/s1.jpg'
+import s9 from '../assets/stock/s9.jpg'
 import Faq from '../Faq.astro'
-import { email, instagram, mail } from '../site'
+import { email, instagram, mail, x } from '../site'
 
 const topics = [
   ['Films', 'Questions about our films, or a short introduction if you work in film.'],
@@ -18,18 +22,21 @@ const faq = [
 ---
 
 <Layout title="Contact | SSS Movies" description="Contact SSS Movies about films, web series or film distribution.">
-  <section class="bg-ivory px-5 pt-16 pb-24 text-screen md:px-10 md:pt-24 md:pb-32">
+  <section class="relative isolate overflow-hidden poster px-5 pt-16 pb-24 md:px-10 md:pt-24 md:pb-32">
+    <Banner bg src={s13} />
     <h1 class="font-display text-[clamp(3.2rem,10vw,10rem)] leading-[1.02] uppercase">Talk to us</h1>
     <p class="mt-8 max-w-[48ch] text-xl leading-relaxed">Whether you have a film ready for release, a question about our work or a story for the press, email is the best way to reach SSS Movies.</p>
-    <a href={`mailto:${email}`} class="mt-10 block w-fit max-w-full text-[clamp(1.35rem,4.6vw,4.2rem)] leading-tight font-semibold break-words underline decoration-vermilion decoration-2 hover:text-vermilion">{email}</a>
+    <a href={`mailto:${email}`} class="mt-10 block w-fit max-w-full text-[clamp(1.35rem,4.6vw,4.2rem)] leading-tight font-semibold break-words underline decoration-white decoration-2 hover:text-screen">{email}</a>
     <div class="mt-10 flex flex-wrap gap-5">
       <a href={`mailto:${email}`} class="btn">Write to us</a>
       <a href={instagram} class="btn-line">Instagram @sss_movies__</a>
+      <a href={x} class="btn-line">X @ssSmovies4w</a>
     </div>
   </section>
 
-  <section class="px-5 py-20 md:px-10 md:py-28">
+  <section class="glow px-5 py-20 md:px-10 md:py-28">
     <h2 class="rule">What is it about?</h2>
+    <Banner src={s1} alt="A clapperboard held up on a desert road" />
     <ul class="mt-8 border-t border-ivory/25">
       {topics.map(([t, hint]) => (
         <li class="border-b border-ivory/25">
@@ -45,5 +52,6 @@ const faq = [
   <section class="grid gap-12 bg-ivory px-5 py-20 text-screen md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
     <h2 class="font-display text-5xl uppercase md:text-7xl">Before you write</h2>
     <Faq items={faq} />
+    <Banner src={s9} alt="An editor working on a film at a dark desk" class="lg:col-span-2" />
   </section>
 </Layout>

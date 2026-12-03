@@ -1,5 +1,12 @@
 ---
 import Layout from '../Layout.astro'
+import Banner from '../Banner.astro'
+import s11 from '../assets/stock/s11.jpg'
+import s14 from '../assets/stock/s14.jpg'
+import s5 from '../assets/stock/s5.jpg'
+import s10 from '../assets/stock/s10.jpg'
+import { Image } from 'astro:assets'
+import seats from '../assets/stock/s6.jpg'
 import Art from '../Art.astro'
 import Rows from '../Rows.astro'
 import Faq from '../Faq.astro'
@@ -29,7 +36,7 @@ const href = mail('Film distribution enquiry', details.map((d) => `${d}: `).join
 ---
 
 <Layout title="Film Distribution | SSS Movies" description="Film distribution by SSS Movies. Tell us about your film.">
-  <section>
+  <section class="glow">
     <div class="mx-auto max-w-5xl pt-8"><Art kind="distribution" /></div>
     <div class="px-5 pt-12 pb-20 md:px-10 md:pb-28">
       <h1 class="font-display text-[clamp(3.2rem,10vw,10rem)] leading-[1.02] uppercase">From one film to many screens</h1>
@@ -38,13 +45,20 @@ const href = mail('Film distribution enquiry', details.map((d) => `${d}: `).join
     </div>
   </section>
 
-  <section class="bg-ivory px-5 py-20 text-screen md:px-10 md:py-32">
+  <figure class="relative">
+    <Image src={seats} alt="Rows of cinema seats under coloured light" widths={[800, 1600]} sizes="100vw" class="h-[48svh] min-h-72 w-full object-cover" />
+    <figcaption class="absolute bottom-4 left-5 max-w-[30ch] font-display text-[clamp(2rem,4vw,3.6rem)] leading-tight uppercase md:left-10">Every seat is an audience waiting.</figcaption>
+  </figure>
+
+  <section class="bg-saffron px-5 py-20 text-screen md:px-10 md:py-32">
     <h2 class="font-display text-5xl uppercase md:text-7xl">What distribution involves</h2>
     <p class="mt-6 mb-12 max-w-[52ch] text-xl leading-relaxed">These are the main parts of taking a film to theatres.</p>
     <Rows items={parts} />
+    <Banner src={s11} alt="A full theatre in front of a red curtain" />
   </section>
 
-  <section class="bg-vermilion px-5 py-20 text-white md:px-10 md:py-32">
+  <section class="relative isolate overflow-hidden bg-vermilion px-5 py-20 text-white md:px-10 md:py-32">
+    <Banner bg src={s14} />
     <h2 class="mb-12 font-display text-5xl uppercase md:text-7xl">How to begin</h2>
     <Rows items={steps} ordered />
   </section>
@@ -54,6 +68,7 @@ const href = mail('Film distribution enquiry', details.map((d) => `${d}: `).join
       <h2 class="font-display text-5xl uppercase md:text-7xl">Tell us about your film</h2>
       <p class="mt-6 max-w-[38ch] text-xl leading-relaxed">Email us these details. The button opens an email with the list ready to fill in. Please send links, not full film files.</p>
       <a {href} class="btn mt-8">Email the details</a>
+    <Banner src={s5} alt="A vintage film projector and reel" />
     </div>
     <ul class="border-t border-screen/30 text-xl">
       {details.map((d) => <li class="border-b border-screen/30 py-4">{d}</li>)}
@@ -63,5 +78,6 @@ const href = mail('Film distribution enquiry', details.map((d) => `${d}: `).join
   <section class="grid gap-12 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
     <h2 class="font-display text-5xl uppercase md:text-7xl">Questions</h2>
     <Faq items={faq} />
+    <Banner src={s10} alt="Striped bags of cinema popcorn" class="lg:col-span-2" />
   </section>
 </Layout>

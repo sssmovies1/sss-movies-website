@@ -1,12 +1,23 @@
 ---
 import { Image } from 'astro:assets'
-import owner from '../assets/people/owner.png'
-import walk from '../assets/people/walk.png'
+import owner from '../assets/people/bench.jpg'
+import founder from '../assets/people/p-srinivasa.jpg'
+import walk from '../assets/people/g4.jpg'
 import Filmstrip from '../Filmstrip.astro'
+import s1 from '../assets/stock/s1.jpg'
+import s2 from '../assets/stock/s2.jpg'
+import s4 from '../assets/stock/s4.jpg'
+import s5 from '../assets/stock/s5.jpg'
+import s7 from '../assets/stock/s7.jpg'
 import Layout from '../Layout.astro'
+import Banner from '../Banner.astro'
+import s8 from '../assets/stock/s8.jpg'
+import s10 from '../assets/stock/s10.jpg'
+import s15 from '../assets/stock/s15.jpg'
 import Art from '../Art.astro'
 import Rows from '../Rows.astro'
 import Faq from '../Faq.astro'
+import Upcoming from '../Upcoming.astro'
 import { instagram } from '../site'
 
 const stages = [
@@ -25,11 +36,12 @@ const faq = [
 ---
 
 <Layout title="SSS Movies | Films, web series and film distribution" description="SSS Movies is a new production house making films and web series, and distributing films.">
-  <section class="stage relative min-h-[calc(100svh-4.5rem)] overflow-hidden" id="stage">
+  <section class="stage glow relative min-h-[calc(100svh-4.5rem)] overflow-hidden" id="stage">
     <div class="beam" aria-hidden="true"></div>
     <div class="dim-layer"><img src="/logo.svg" width="640" height="468" alt="" /></div>
     <div class="lit-layer"><img src="/logo.svg" width="640" height="468" alt="" /></div>
-    <Image src={owner} alt="The owner of SSS Movies, seated, wearing sunglasses" class="hero-owner" loading="eager" fetchpriority="high" widths={[400, 642]} sizes="(min-width: 768px) 40vw, 80vw" />
+    <Image src={owner} alt="Srinivasa Krishnappa, founder of SSS Movies, dressed in white, seated on a park bench" class="hero-owner" loading="eager" fetchpriority="high" widths={[480, 960]} sizes="(min-width: 768px) 50vw, 100vw" />
+    <p class="hero-name"><span class="font-display text-2xl uppercase md:text-3xl">Srinivasa Krishnappa</span><span class="text-sm font-semibold tracking-widest text-saffron uppercase">Founder · SSS Movies</span></p>
     <div class="hero-text absolute inset-x-0 bottom-0 flex flex-col gap-5 px-5 pt-24 pb-8 md:px-10 md:pb-12">
       <h1 class="font-display text-[clamp(3rem,6.6vw,6.5rem)] leading-[1.02] uppercase"><span class="sr-only">SSS Movies: </span><span class="line">Films.</span> <span class="line">Web series.</span> <span class="line">Distribution.</span></h1>
       <a href="/productions" class="btn shrink-0">See what we make</a>
@@ -40,12 +52,25 @@ const faq = [
     <h2 class="rule">Our mission</h2>
     <p class="mt-8 max-w-[22ch] font-display text-[clamp(2.6rem,7vw,7rem)] leading-[1.05] uppercase text-balance">Make stories worth watching, and get them seen.</p>
     <div class="mt-12 grid max-w-5xl gap-6 text-xl leading-relaxed md:ml-auto md:grid-cols-2 md:gap-12">
-      <p>SSS Movies is a new production house with a simple line of work: films, web series and film distribution. We are at the start, choosing with care what our name goes on first.</p>
+      <p>SSS Movies is a new production house for Telugu and pan-India cinema, with a simple line of work: films, web series and film distribution. We are at the start, choosing with care what our name goes on first.</p>
       <p>Making a film and reaching an audience are two different jobs. We want to understand both, so that how a story will be seen is part of the thinking from the first page of the script.</p>
     </div>
+    <Banner src={s15} alt="A clapperboard held up in front of actors on set" />
   </section>
 
-  <section class="grid bg-ivory text-screen md:grid-cols-12">
+  <section class="flex flex-col items-start gap-8 bg-teal px-5 py-16 text-ivory md:flex-row md:items-center md:gap-12 md:px-10 md:py-20">
+    <Image src={founder} alt="Srinivasa Krishnappa" widths={[300, 600]} sizes="18rem" class="aspect-[4/5] w-56 shrink-0 rounded-2xl object-cover shadow-[0_8px_0_var(--color-saffron)] md:w-72" />
+    <div class="md:flex-1">
+      <h2 class="rule">Founder &amp; owner</h2>
+      <p class="mt-5 font-display text-[clamp(3rem,6vw,6rem)] leading-none text-saffron uppercase">Srinivasa Krishnappa</p>
+      <p class="mt-4 max-w-[44ch] text-xl leading-relaxed">A businessman with work across Dubai, Germany and Bengaluru, now making Telugu and pan-India films.</p>
+    </div>
+    <a href="/about#founder" class="btn-light shrink-0">Meet the founder</a>
+  </section>
+
+  <Upcoming limit />
+
+  <section class="grid bg-saffron text-screen md:grid-cols-12">
     <div class="aspect-[3/2] md:col-span-7 md:aspect-auto md:min-h-[38rem]"><Art kind="film" /></div>
     <div class="flex flex-col items-start justify-center px-5 py-14 md:col-span-5 md:px-14">
       <h2 class="rule">Films</h2>
@@ -53,7 +78,7 @@ const faq = [
       <a href="/productions#films" class="btn mt-8">More on films</a>
     </div>
   </section>
-  <section class="grid bg-ivory text-screen md:grid-cols-12">
+  <section class="grid bg-teal text-ivory md:grid-cols-12">
     <div class="aspect-[3/2] md:order-2 md:col-span-7 md:aspect-auto md:min-h-[38rem]"><Art kind="series" /></div>
     <div class="flex flex-col items-start justify-center px-5 py-14 md:col-span-5 md:px-14">
       <h2 class="rule">Web series</h2>
@@ -71,7 +96,27 @@ const faq = [
     </div>
   </section>
 
-  <section class="bg-ivory px-5 py-20 text-screen md:px-10 md:py-32">
+  <section class="glow px-5 py-20 md:px-10 md:py-32">
+    <h2 class="font-display text-5xl uppercase md:text-7xl">The craft behind every frame</h2>
+    <div class="mt-12 grid auto-rows-[14rem] gap-4 sm:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-4">
+      {[
+        [s1, 'A clapperboard held up on a desert road', 'Take one', 'lg:col-span-2 lg:row-span-2'],
+        [s7, 'Projector beams over cinema seats', 'The big screen', 'lg:row-span-2'],
+        [s2, 'A film crew around a camera, in silhouette', 'The crew', ''],
+        [s5, 'A vintage film projector and reel', 'The reel', ''],
+        [s4, 'An audience in a dark cinema hall', 'The audience', 'sm:col-span-2 lg:col-span-4'],
+      ].map(([src, alt, label, cls]) => (
+        <figure class={`group relative overflow-hidden rounded-2xl ${cls}`}>
+          <Image src={src} alt={alt} widths={[600, 1200]} sizes="(min-width: 1024px) 50vw, 100vw" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <figcaption class="absolute bottom-3 left-3 rounded-full bg-screen/75 px-4 py-1.5 font-semibold backdrop-blur">{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-4 text-sm text-ivory/60">Stock photos from Unsplash.</p>
+  </section>
+
+  <section class="relative isolate overflow-hidden poster px-5 py-20 md:px-10 md:py-32">
+    <Banner bg src={s8} />
     <h2 class="font-display text-5xl uppercase md:text-7xl">From idea to audience</h2>
     <p class="mt-6 mb-12 max-w-[52ch] text-xl leading-relaxed">Every film and series passes through the same five stages.</p>
     <Rows items={stages} ordered />
@@ -85,13 +130,14 @@ const faq = [
       <p class="mt-6 max-w-[38ch] text-xl leading-relaxed">No past hits to repeat and no formula to follow. Come and meet the people behind the banner.</p>
       <a href="/about" class="btn-light mt-8">Meet the people</a>
     </div>
-    <Image src={walk} alt="A member of the SSS Movies team, dressed in white" class="rise mx-auto self-end max-md:mt-8 max-md:w-4/5 md:h-full md:max-h-[44rem] md:w-auto md:pt-10" widths={[500]} sizes="500px" />
+    <Image src={walk} alt="A member of the SSS Movies team, dressed in white" class="h-full max-h-[44rem] w-full object-cover" widths={[600, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
   </section>
 
   <section class="grid gap-12 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
     <div>
       <h2 class="font-display text-5xl uppercase md:text-7xl">Good to know</h2>
       <a href={instagram} class="btn mt-8">Follow on Instagram</a>
+    <Banner src={s10} alt="Striped bags of cinema popcorn" class="aspect-[4/3]" />
     </div>
     <Faq items={faq} />
   </section>
@@ -104,7 +150,7 @@ const faq = [
         const r = stage.getBoundingClientRect()
         const x = (e.clientX - r.left) / r.width
         const y = (e.clientY - r.top) / r.height
-        stage.style.setProperty('--x', `${35 + x * 30}%`)
+        stage.style.setProperty('--x', `${16 + x * 24}%`)
         stage.style.setProperty('--y', `${34 + y * 24}%`)
         stage.style.setProperty('--tilt', `${(y - 0.5) * 8}deg`)
       })

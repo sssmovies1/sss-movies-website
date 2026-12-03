@@ -1,10 +1,15 @@
 ---
 import { Image } from 'astro:assets'
-import gold from '../assets/people/gold.png'
+import gold from '../assets/people/g5.jpg'
 import Layout from '../Layout.astro'
+import Banner from '../Banner.astro'
+import s2 from '../assets/stock/s2.jpg'
+import s9 from '../assets/stock/s9.jpg'
+import s13 from '../assets/stock/s13.jpg'
 import Art from '../Art.astro'
 import Rows from '../Rows.astro'
 import Faq from '../Faq.astro'
+import Upcoming from '../Upcoming.astro'
 import { instagram } from '../site'
 
 const stages = [
@@ -22,6 +27,7 @@ const faq = [
   ['Can I send a script?', 'Please do not send a full script without speaking to us first. Email a short note about yourself and the idea, and protect your work before you share it with anyone.'],
 ] as const
 
+
 // When a real title is announced, replace its text here and swap the drawing for the poster.
 const work = [
   { id: 'films', kind: 'film', name: 'Films', title: 'Our first film', text: 'Stories made for a dark room, a big screen and a full house.', more: ['A feature film asks for complete attention and has about two or three hours to reward it. Every scene has to earn its place.', 'We think about the theatre from the start: the size of the image, the weight of the sound and the pleasure of watching with strangers.'] },
@@ -30,7 +36,8 @@ const work = [
 ---
 
 <Layout title="Films & Web Series | SSS Movies" description="Films and web series from SSS Movies. Our first titles will be announced here.">
-  <section class="bg-ivory px-5 pt-16 pb-20 text-screen md:px-10 md:pt-24">
+  <section class="relative isolate overflow-hidden poster px-5 pt-16 pb-20 md:px-10 md:pt-24">
+    <Banner bg src={s2} />
     <h1 class="font-display text-[clamp(3.2rem,10vw,10rem)] leading-[1.02] uppercase">Films &amp; web series</h1>
     <nav aria-label="On this page" class="mt-10 flex flex-wrap gap-5">
       {work.map((w) => <a href={`#${w.id}`} class="btn-line">{w.name}</a>)}
@@ -54,15 +61,19 @@ const work = [
     </section>
   ))}
 
-  <section class="px-5 py-20 md:px-10 md:py-32">
+  <Upcoming />
+
+  <section class="glow px-5 py-20 md:px-10 md:py-32">
     <h2 class="font-display text-5xl uppercase md:text-7xl">How a title is made</h2>
     <p class="mt-6 mb-12 max-w-[52ch] text-xl leading-relaxed">The details differ for a film and a series. The order of work is much the same.</p>
     <Rows items={stages} ordered />
+    <Banner src={s9} alt="An editor working on a film at a dark desk" />
   </section>
 
   <section class="grid gap-12 bg-ivory px-5 py-20 text-screen md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
     <h2 class="font-display text-5xl uppercase md:text-7xl">Questions</h2>
     <Faq items={faq} />
+    <Banner src={s13} alt="Strips of film negatives" class="lg:col-span-2" />
   </section>
 
   <section class="grid items-end overflow-hidden md:grid-cols-2">
@@ -70,6 +81,6 @@ const work = [
       <p class="font-display text-[clamp(3rem,6vw,6rem)] leading-[1.05] uppercase">Be there for the first one</p>
       <a href={instagram} class="btn mt-8">Follow on Instagram</a>
     </div>
-    <Image src={gold} alt="A member of the SSS Movies team in a gold shirt and sunglasses" class="rise w-full" widths={[600, 1200]} sizes="(min-width: 768px) 50vw, 100vw" />
+    <Image src={gold} alt="A member of the SSS Movies team in a gold shirt and sunglasses" class="h-full max-h-[40rem] w-full object-cover" widths={[600, 1200]} sizes="(min-width: 768px) 50vw, 100vw" />
   </section>
 </Layout>

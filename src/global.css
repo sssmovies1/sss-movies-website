@@ -5,6 +5,10 @@
   --color-ivory: #f4eedf;
   --color-brass: #c9a24b;
   --color-vermilion: #c8321f;
+  --color-saffron: #f5a623;
+  --color-magenta: #b5174f;
+  --color-teal: #0d6e6b;
+  --color-plum: #2a0f2e;
   --font-display: 'Anton', Impact, sans-serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
 }
@@ -27,22 +31,22 @@
   background: linear-gradient(90deg, rgb(255 236 190 / 0.42), rgb(255 226 165 / 0.13) 55%, transparent 96%);
 }
 .dim-layer, .lit-layer { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 8svh; }
+@media (min-width: 48rem) { .dim-layer, .lit-layer { justify-items: start; padding-left: 4vw; } .stage { --x: 28%; } }
 .lit-layer { mask-image: radial-gradient(ellipse 36% 46% at var(--x) var(--y), #000 62%, transparent); }
 .stage img { width: min(74vw, 60rem, 88svh); height: auto; }
 .dim-layer img { opacity: 0.3; }
 
-.hero-owner {
-  position: absolute; right: 4vw; bottom: 0; max-width: none;
-  filter: drop-shadow(0 0 60px rgb(0 0 0 / 0.75));
+.stage .hero-owner {
+  position: absolute; z-index: 1; right: 0; top: 0; width: min(50%, 52rem); height: 100%; max-width: none;
+  object-fit: cover; object-position: 50% 25%; mask-image: linear-gradient(90deg, transparent, #000 32%);
 }
-.stage .hero-owner { width: auto; height: min(94%, 54rem, 66vw); }
-@media (min-width: 48rem) { .stage .hero-owner { z-index: 1; } }
+.hero-name { position: absolute; z-index: 2; right: 1.25rem; bottom: 1.5rem; display: grid; padding: 0.75rem 1.1rem; border-left: 4px solid var(--color-saffron); background: rgb(11 10 9 / 0.72); backdrop-filter: blur(6px); }
+@media (max-width: 47.99rem) { .hero-name { top: calc(74% - 9.5rem); bottom: auto; right: 1rem; } }
 .hero-text { background: linear-gradient(transparent, rgb(11 10 9 / 0.85) 55%); }
 .hero-text .line { display: block; width: fit-content; }
 @media (max-width: 47.99rem) {
-  .stage .hero-owner { right: 50%; translate: 50% 0; height: min(100svh - 15.5rem, 124vw, 37rem); bottom: 9rem; }
-  .dim-layer, .lit-layer { place-items: start center; padding-top: 1.5rem; }
-  .stage { --y: 16%; }
+  .stage .hero-owner { width: 100%; height: 74%; mask-image: linear-gradient(#000 62%, transparent); }
+  .dim-layer, .lit-layer { display: none; }
   .hero-text { background: linear-gradient(transparent, var(--color-screen) 48%); }
 }
 
@@ -145,5 +149,11 @@
   .rule { width: fit-content; font-size: 1.75rem; font-weight: 600; }
   .rule::after { content: ''; display: block; width: 2.5rem; height: 4px; margin-top: 0.4rem; background: var(--color-vermilion); }
 }
+.poster { background: linear-gradient(125deg, #f5a623, #e2531f 42%, #b5174f 78%, #5b1a5e); color: #fff; }
+.poster .btn { background: var(--color-screen); --edge: #000; }
+.bg-saffron .btn, .poster .btn-line { --edge: #000; }
+.glow { background: radial-gradient(ellipse 60% 70% at 80% 20%, rgb(181 23 79 / 0.55), transparent), radial-gradient(ellipse 60% 60% at 10% 90%, rgb(13 110 107 / 0.5), transparent), var(--color-plum); }
+.rule::after { background: linear-gradient(90deg, var(--color-saffron), var(--color-vermilion), var(--color-magenta)); }
+footer { border-top: 6px solid; border-image: linear-gradient(90deg, var(--color-saffron), var(--color-vermilion), var(--color-magenta), var(--color-teal)) 1; }
 .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 6rem 1.25rem 2rem; background: var(--color-screen); color: var(--color-ivory); }
 @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
