@@ -1,0 +1,12 @@
+---
+interface Props { items: readonly (readonly [string, string])[] }
+---
+
+<div class="border-t border-current/30">
+  {Astro.props.items.map(([q, a]) => (
+    <details class="border-b border-current/30">
+      <summary class="cursor-pointer py-5 text-xl font-semibold">{q}</summary>
+      <p class="max-w-[60ch] pb-7 text-lg leading-relaxed">{a}</p>
+    </details>
+  ))}
+</div>

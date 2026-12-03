@@ -1,0 +1,67 @@
+---
+import Layout from '../Layout.astro'
+import Art from '../Art.astro'
+import Rows from '../Rows.astro'
+import Faq from '../Faq.astro'
+import { mail } from '../site'
+
+const parts = [
+  ['Release planning', 'Choosing a date and a size of release that suit the film: which other films are opening, which holidays are near and who the film is for.'],
+  ['Theatres and shows', 'Agreeing with exhibitors on screens, show timings and terms, area by area.'],
+  ['Delivery', 'Making sure each theatre has the right files, in the right language, in time for the first show.'],
+  ['Publicity', 'Getting posters, trailers and promotional material to the places where the audience will see them.'],
+  ['After opening', 'Following collections, adjusting shows and keeping accounts of what the film has earned.'],
+] as const
+const steps = [
+  ['Send the basics', 'Email the details listed below, with a link to the trailer if there is one.'],
+  ['Conversation', 'If the film may be a fit, the next step is to talk about the film, its audience and your plans.'],
+  ['Viewing', 'Arrange a private way to see the film. Please do not send the full film before this.'],
+  ['Agreement', 'Territories, dates, costs and shares should be in writing before any release work begins.'],
+] as const
+const faq = [
+  ['When should a producer start thinking about distribution?', 'Early. The release date, language versions and publicity material are all easier to plan before the film is finished.'],
+  ['Does a film need a censor certificate?', 'Yes, for a theatrical release in India. The certificate is issued by the Central Board of Film Certification. Tell us its current status when you write.'],
+  ['What should I not send by email?', 'Do not send the full film, passwords or bank details. A trailer link and the basic details are enough to begin.'],
+  ['Do you distribute web series?', 'Our distribution work is for films.'],
+] as const
+const details = ['Film title', 'Language', 'Running time', 'Censor certificate status', 'Planned release date', 'Trailer link']
+const href = mail('Film distribution enquiry', details.map((d) => `${d}: `).join('\n'))
+---
+
+<Layout title="Film Distribution | SSS Movies" description="Film distribution by SSS Movies. Tell us about your film.">
+  <section>
+    <div class="mx-auto max-w-5xl pt-8"><Art kind="distribution" /></div>
+    <div class="px-5 pt-12 pb-20 md:px-10 md:pb-28">
+      <h1 class="font-display text-[clamp(3.2rem,10vw,10rem)] leading-[1.02] uppercase">From one film to many screens</h1>
+      <p class="mt-8 max-w-[40ch] text-xl leading-relaxed md:text-2xl">Distribution takes a finished film to its audience. It is the second half of what SSS Movies does.</p>
+      <p class="mt-6 max-w-[52ch] text-lg leading-relaxed">The same film can feel big or small depending on when it opens, where it plays and whether the right people know about it. Good distribution is the work of getting those three things right.</p>
+    </div>
+  </section>
+
+  <section class="bg-ivory px-5 py-20 text-screen md:px-10 md:py-32">
+    <h2 class="font-display text-5xl uppercase md:text-7xl">What distribution involves</h2>
+    <p class="mt-6 mb-12 max-w-[52ch] text-xl leading-relaxed">These are the main parts of taking a film to theatres.</p>
+    <Rows items={parts} />
+  </section>
+
+  <section class="bg-vermilion px-5 py-20 text-white md:px-10 md:py-32">
+    <h2 class="mb-12 font-display text-5xl uppercase md:text-7xl">How to begin</h2>
+    <Rows items={steps} ordered />
+  </section>
+
+  <section class="grid gap-12 bg-ivory px-5 py-20 text-screen md:grid-cols-2 md:px-10 md:py-32">
+    <div>
+      <h2 class="font-display text-5xl uppercase md:text-7xl">Tell us about your film</h2>
+      <p class="mt-6 max-w-[38ch] text-xl leading-relaxed">Email us these details. The button opens an email with the list ready to fill in. Please send links, not full film files.</p>
+      <a {href} class="btn mt-8">Email the details</a>
+    </div>
+    <ul class="border-t border-screen/30 text-xl">
+      {details.map((d) => <li class="border-b border-screen/30 py-4">{d}</li>)}
+    </ul>
+  </section>
+
+  <section class="grid gap-12 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
+    <h2 class="font-display text-5xl uppercase md:text-7xl">Questions</h2>
+    <Faq items={faq} />
+  </section>
+</Layout>

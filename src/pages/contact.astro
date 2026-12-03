@@ -1,0 +1,49 @@
+---
+import Layout from '../Layout.astro'
+import Faq from '../Faq.astro'
+import { email, instagram, mail } from '../site'
+
+const topics = [
+  ['Films', 'Questions about our films, or a short introduction if you work in film.'],
+  ['Web series', 'Questions about our series, or a short introduction if you write or make them.'],
+  ['Film distribution', 'Title, language, running time, certificate status and a trailer link.'],
+  ['Press and other enquiries', 'Your name, your publication or company, and your deadline if you have one.'],
+] as const
+const faq = [
+  ['What should I put in my email?', 'Say who you are, what it is about and how to reach you. A few clear lines are better than a long message.'],
+  ['Can I attach files?', 'Please send links where you can, and keep attachments small. Do not email full films or full scripts.'],
+  ['Is this your only Instagram page?', 'The page linked from this website is @sss_movies__. If another page or person contacts you in our name, email us to check.'],
+  ['Someone offered me a role in an SSS Movies project. Is it real?', 'Check with us at the email address on this page before you share documents or pay anyone.'],
+] as const
+---
+
+<Layout title="Contact | SSS Movies" description="Contact SSS Movies about films, web series or film distribution.">
+  <section class="bg-ivory px-5 pt-16 pb-24 text-screen md:px-10 md:pt-24 md:pb-32">
+    <h1 class="font-display text-[clamp(3.2rem,10vw,10rem)] leading-[1.02] uppercase">Talk to us</h1>
+    <p class="mt-8 max-w-[48ch] text-xl leading-relaxed">Whether you have a film ready for release, a question about our work or a story for the press, email is the best way to reach SSS Movies.</p>
+    <a href={`mailto:${email}`} class="mt-10 block w-fit max-w-full text-[clamp(1.35rem,4.6vw,4.2rem)] leading-tight font-semibold break-words underline decoration-vermilion decoration-2 hover:text-vermilion">{email}</a>
+    <div class="mt-10 flex flex-wrap gap-5">
+      <a href={`mailto:${email}`} class="btn">Write to us</a>
+      <a href={instagram} class="btn-line">Instagram @sss_movies__</a>
+    </div>
+  </section>
+
+  <section class="px-5 py-20 md:px-10 md:py-28">
+    <h2 class="rule">What is it about?</h2>
+    <ul class="mt-8 border-t border-ivory/25">
+      {topics.map(([t, hint]) => (
+        <li class="border-b border-ivory/25">
+          <a href={mail(t)} class="group flex flex-wrap items-center justify-between gap-x-6 gap-y-4 py-6 hover:text-brass">
+            <span class="max-w-[46ch]"><span class="block font-display text-[clamp(1.8rem,5vw,4.5rem)] leading-tight uppercase">{t}</span><span class="mt-2 block text-lg">{hint}</span></span>
+            <span class="btn btn-small shrink-0">Send email</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="grid gap-12 bg-ivory px-5 py-20 text-screen md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
+    <h2 class="font-display text-5xl uppercase md:text-7xl">Before you write</h2>
+    <Faq items={faq} />
+  </section>
+</Layout>

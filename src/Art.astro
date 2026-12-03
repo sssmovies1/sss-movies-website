@@ -1,0 +1,43 @@
+---
+// Drawn scenes stand in until there are real posters and stills.
+interface Props { kind: 'film' | 'series' | 'distribution' }
+const { kind } = Astro.props
+const seats = [0, 1, 2].flatMap((row) => {
+  const w = 74 + row * 22
+  const n = Math.ceil(1200 / (w + 10)) + 1
+  return Array.from({ length: n }, (_, i) => ({ x: i * (w + 10) - (row % 2 ? w / 2 : 0), y: 575 + row * 72, w, row }))
+})
+const episodes = Array.from({ length: 6 }, (_, i) => ({ x: 110 + i * 92, y: 120 + i * 62, n: i + 1 }))
+const screens = [[850, 145, 220, 92], [980, 258, 140, 59], [760, 338, 360, 151], [990, 510, 130, 55], [840, 572, 210, 88]]
+---
+
+<svg viewBox={kind === 'distribution' ? '40 130 1120 540' : '0 0 1200 800'} aria-hidden="true" preserveAspectRatio={`xMidYMid ${kind === 'film' ? 'slice' : 'meet'}`} class:list={["art block h-full w-full bg-screen", kind]}>
+  <rect width="1200" height="800" fill="#0b0a09" />
+  {kind === 'film' && (
+    <>
+      <path class="lamp" d="M190 120h820v343H190z" fill="#f4eedf" />
+      <path class="lamp" d="M190 463h820l190 337H0z" fill="#f4eedf" opacity=".12" />
+      <image href="/logo.svg" x="495" y="215" width="210" height="154" />
+      {seats.map((s) => <rect x={s.x} y={s.y} width={s.w} height="190" rx={s.w / 4} fill={['#4a1610', '#33100b', '#1d0a07'][s.row]} />)}
+    </>
+  )}
+  {kind === 'series' && episodes.map((e, i) => (
+    <g class="ep" style={`--i:${5 - i}`}>
+      <rect x={e.x} y={e.y} width="520" height="292" fill={i === 5 ? '#f4eedf' : ['#2a2112', '#3f321a', '#5b4822', '#7d6330', '#a3823c'][i]} stroke="#0b0a09" stroke-width="10" />
+      <text x={e.x + 24} y={e.y + 52} font-family="Anton, Impact, sans-serif" font-size="38" fill={i === 5 ? '#0b0a09' : '#f4eedf'}>{e.n}</text>
+      {i === 5 && <path d={`M${e.x + 225} ${e.y + 96}v100l88-50z`} fill="#c8321f" />}
+    </g>
+  ))}
+  {kind === 'distribution' && (
+    <>
+      {screens.map(([x, y, w, h]) => (
+        <>
+          <path class="ray" d={`M130 400 ${x} ${y}V${y + h}z`} fill="#c9a24b" opacity=".3" />
+          <rect class="lit" x={x} y={y} width={w} height={h} fill="#f4eedf" />
+        </>
+      ))}
+      <circle cx="130" cy="400" r="62" fill="#c8321f" />
+      <circle cx="130" cy="400" r="26" fill="#f4eedf" />
+    </>
+  )}
+</svg>

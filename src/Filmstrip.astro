@@ -1,0 +1,32 @@
+---
+// Swipe/scroll sideways anywhere; with scroll-driven animation it travels as the page scrolls.
+import { Image } from 'astro:assets'
+import g1 from './assets/people/g1.jpg'
+import g2 from './assets/people/g2.jpg'
+import g3 from './assets/people/g3.jpg'
+import g4 from './assets/people/g4.jpg'
+import g5 from './assets/people/g5.jpg'
+import g6 from './assets/people/g6.jpg'
+import g7 from './assets/people/g7.jpg'
+
+const shots = [
+  [g5, 'Driving, in a gold shirt and sunglasses'],
+  [g2, 'Seated on a park bench, dressed in white'],
+  [g1, 'Three people in a glass-walled lounge'],
+  [g4, 'Walking through a garden, dressed in white'],
+  [g3, 'Two people in white, talking'],
+  [g6, 'Standing in a navy shirt'],
+  [g7, 'Smiling outdoors in a printed shirt'],
+] as const
+---
+
+<section class="strip" aria-label="Photo gallery">
+  <div class="strip-stage">
+    <h2 class="px-5 font-display text-5xl uppercase md:px-10 md:text-7xl">Off screen</h2>
+    <div class="strip-scroll" tabindex="0" role="group" aria-label="Photos, scroll sideways">
+      <ul class="strip-track">
+        {shots.map(([src, alt]) => <li><Image {src} {alt} width={600} loading="eager" decoding="async" fetchpriority="low" /></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

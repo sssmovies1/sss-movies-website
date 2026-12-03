@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets'
+import owner from '../assets/people/owner.png'
+import walk from '../assets/people/walk.png'
+import Filmstrip from '../Filmstrip.astro'
+import Layout from '../Layout.astro'
+import Art from '../Art.astro'
+import Rows from '../Rows.astro'
+import Faq from '../Faq.astro'
+import { instagram } from '../site'
+
+const stages = [
+  ['Story', 'Everything begins with an idea worth a few hours of somebody’s life. We start with the story and the people in it.'],
+  ['Plan', 'The script becomes a schedule, a budget, a cast, a crew and a list of locations.'],
+  ['Shoot', 'The plan meets the camera. Good preparation is what leaves room for good performances.'],
+  ['Finish', 'Editing, sound, music, colour and visual effects turn the footage into a finished film or series.'],
+  ['Release', 'The work goes out to its audience, supported by posters, trailers and a clear release plan.'],
+] as const
+const faq = [
+  ['What does SSS Movies do?', 'We make films and web series, and we distribute films.'],
+  ['Which films has SSS Movies made?', 'None yet. We are a new banner, and our first title is still to be announced.'],
+  ['Where will the first title be announced?', 'On this website and on our Instagram page, @sss_movies__.'],
+  ['How can I reach the team?', 'Email us from the Contact page. Choose the topic closest to your question so that the subject line is filled in for you.'],
+] as const
+---
+
+<Layout title="SSS Movies | Films, web series and film distribution" description="SSS Movies is a new production house making films and web series, and distributing films.">
+  <section class="stage relative min-h-[calc(100svh-4.5rem)] overflow-hidden" id="stage">
+    <div class="beam" aria-hidden="true"></div>
+    <div class="dim-layer"><img src="/logo.svg" width="640" height="468" alt="" /></div>
+    <div class="lit-layer"><img src="/logo.svg" width="640" height="468" alt="" /></div>
+    <Image src={owner} alt="The owner of SSS Movies, seated, wearing sunglasses" class="hero-owner" loading="eager" fetchpriority="high" widths={[400, 642]} sizes="(min-width: 768px) 40vw, 80vw" />
+    <div class="hero-text absolute inset-x-0 bottom-0 flex flex-col gap-5 px-5 pt-24 pb-8 md:px-10 md:pb-12">
+      <h1 class="font-display text-[clamp(3rem,6.6vw,6.5rem)] leading-[1.02] uppercase"><span class="sr-only">SSS Movies: </span><span class="line">Films.</span> <span class="line">Web series.</span> <span class="line">Distribution.</span></h1>
+      <a href="/productions" class="btn shrink-0">See what we make</a>
+    </div>
+  </section>
+
+  <section class="bg-ivory px-5 py-24 text-screen md:px-10 md:py-36">
+    <h2 class="rule">Our mission</h2>
+    <p class="mt-8 max-w-[22ch] font-display text-[clamp(2.6rem,7vw,7rem)] leading-[1.05] uppercase text-balance">Make stories worth watching, and get them seen.</p>
+    <div class="mt-12 grid max-w-5xl gap-6 text-xl leading-relaxed md:ml-auto md:grid-cols-2 md:gap-12">
+      <p>SSS Movies is a new production house with a simple line of work: films, web series and film distribution. We are at the start, choosing with care what our name goes on first.</p>
+      <p>Making a film and reaching an audience are two different jobs. We want to understand both, so that how a story will be seen is part of the thinking from the first page of the script.</p>
+    </div>
+  </section>
+
+  <section class="grid bg-ivory text-screen md:grid-cols-12">
+    <div class="aspect-[3/2] md:col-span-7 md:aspect-auto md:min-h-[38rem]"><Art kind="film" /></div>
+    <div class="flex flex-col items-start justify-center px-5 py-14 md:col-span-5 md:px-14">
+      <h2 class="rule">Films</h2>
+      <p class="mt-6 text-xl leading-relaxed">Feature films made for the big screen: for the shared laugh, the held breath and the conversation on the way home. Our first one will be announced here.</p>
+      <a href="/productions#films" class="btn mt-8">More on films</a>
+    </div>
+  </section>
+  <section class="grid bg-ivory text-screen md:grid-cols-12">
+    <div class="aspect-[3/2] md:order-2 md:col-span-7 md:aspect-auto md:min-h-[38rem]"><Art kind="series" /></div>
+    <div class="flex flex-col items-start justify-center px-5 py-14 md:col-span-5 md:px-14">
+      <h2 class="rule">Web series</h2>
+      <p class="mt-6 text-xl leading-relaxed">Some stories need more room. A series can follow more characters, take its time with a secret and end an episode just when you cannot stop.</p>
+      <a href="/productions#series" class="btn mt-8">More on web series</a>
+    </div>
+  </section>
+
+  <section class="grid items-center gap-6 py-16 lg:grid-cols-12 lg:py-28">
+    <div class="lg:order-2 lg:col-span-8"><Art kind="distribution" /></div>
+    <div class="px-5 md:px-10 lg:col-span-4">
+      <h2 class="font-display text-5xl uppercase lg:text-[clamp(2rem,4.8vw,4.5rem)] lg:leading-tight">Film distribution</h2>
+      <p class="mt-4 text-xl leading-relaxed">A film is only finished when people see it. Distribution is the planning and the work between the final cut and the first show.</p>
+      <a href="/distribution" class="btn mt-8">About distribution</a>
+    </div>
+  </section>
+
+  <section class="bg-ivory px-5 py-20 text-screen md:px-10 md:py-32">
+    <h2 class="font-display text-5xl uppercase md:text-7xl">From idea to audience</h2>
+    <p class="mt-6 mb-12 max-w-[52ch] text-xl leading-relaxed">Every film and series passes through the same five stages.</p>
+    <Rows items={stages} ordered />
+  </section>
+
+  <Filmstrip />
+
+  <section class="relative grid overflow-hidden bg-vermilion text-white md:grid-cols-2">
+    <div class="px-5 pt-16 md:px-10 md:py-28">
+      <h2 class="font-display text-[clamp(3.4rem,8.5vw,8.5rem)] leading-[1.02] uppercase">We are just starting</h2>
+      <p class="mt-6 max-w-[38ch] text-xl leading-relaxed">No past hits to repeat and no formula to follow. Come and meet the people behind the banner.</p>
+      <a href="/about" class="btn-light mt-8">Meet the people</a>
+    </div>
+    <Image src={walk} alt="A member of the SSS Movies team, dressed in white" class="rise mx-auto self-end max-md:mt-8 max-md:w-4/5 md:h-full md:max-h-[44rem] md:w-auto md:pt-10" widths={[500]} sizes="500px" />
+  </section>
+
+  <section class="grid gap-12 px-5 py-20 md:px-10 md:py-32 lg:grid-cols-[1fr_2fr]">
+    <div>
+      <h2 class="font-display text-5xl uppercase md:text-7xl">Good to know</h2>
+      <a href={instagram} class="btn mt-8">Follow on Instagram</a>
+    </div>
+    <Faq items={faq} />
+  </section>
+
+  <script>
+    // Mouse only: the light follows the pointer. Touch and reduced motion keep the still composition.
+    const stage = document.getElementById('stage')!
+    if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+      stage.addEventListener('pointermove', (e) => {
+        const r = stage.getBoundingClientRect()
+        const x = (e.clientX - r.left) / r.width
+        const y = (e.clientY - r.top) / r.height
+        stage.style.setProperty('--x', `${35 + x * 30}%`)
+        stage.style.setProperty('--y', `${34 + y * 24}%`)
+        stage.style.setProperty('--tilt', `${(y - 0.5) * 8}deg`)
+      })
+      stage.addEventListener('pointerleave', () => ['--x', '--y', '--tilt'].forEach((p) => stage.style.removeProperty(p)))
+    }
+  </script>
+</Layout>
