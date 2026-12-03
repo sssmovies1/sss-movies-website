@@ -15,9 +15,9 @@ const screens = [[850, 145, 220, 92], [980, 258, 140, 59], [760, 338, 360, 151],
   <rect width="1200" height="800" fill="#0b0a09" />
   {kind === 'film' && (
     <>
-      <path class="lamp" d="M190 120h820v343H190z" fill="#f4eedf" />
-      <path class="lamp" d="M190 463h820l190 337H0z" fill="#f4eedf" opacity=".12" />
-      <image href="/logo.svg" x="495" y="215" width="210" height="154" />
+      <path class="lamp" d="M190 120h820v343H190z" fill="#140d04" stroke="#e2a72e" stroke-opacity=".5" stroke-width="4" />
+      <path class="lamp" d="M190 463h820l190 337H0z" fill="#f2b134" opacity=".12" />
+      <image href="/logo.png" x="330" y="140" width="540" height="302" />
       {seats.map((s) => <rect x={s.x} y={s.y} width={s.w} height="190" rx={s.w / 4} fill={['#4a1610', '#33100b', '#1d0a07'][s.row]} />)}
     </>
   )}
@@ -25,7 +25,7 @@ const screens = [[850, 145, 220, 92], [980, 258, 140, 59], [760, 338, 360, 151],
     <g class="ep" style={`--i:${5 - i}`}>
       <rect x={e.x} y={e.y} width="520" height="292" fill={i === 5 ? '#f4eedf' : ['#2a2112', '#3f321a', '#5b4822', '#7d6330', '#a3823c'][i]} stroke="#0b0a09" stroke-width="10" />
       <text x={e.x + 24} y={e.y + 52} font-family="Anton, Impact, sans-serif" font-size="38" fill={i === 5 ? '#0b0a09' : '#f4eedf'}>{e.n}</text>
-      {i === 5 && <path d={`M${e.x + 225} ${e.y + 96}v100l88-50z`} fill="#c8321f" />}
+      {i === 5 && <path d={`M${e.x + 225} ${e.y + 96}v100l88-50z`} fill="#e2a72e" />}
     </g>
   ))}
   {kind === 'distribution' && (
@@ -36,7 +36,7 @@ const screens = [[850, 145, 220, 92], [980, 258, 140, 59], [760, 338, 360, 151],
           <rect class="lit" x={x} y={y} width={w} height={h} fill="#f4eedf" />
         </>
       ))}
-      <circle cx="130" cy="400" r="62" fill="#c8321f" />
+      <circle cx="130" cy="400" r="62" fill="#e2a72e" />
       <circle cx="130" cy="400" r="26" fill="#f4eedf" />
     </>
   )}

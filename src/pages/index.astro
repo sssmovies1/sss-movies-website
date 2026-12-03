@@ -38,8 +38,8 @@ const faq = [
 <Layout title="SSS Movies | Films, web series and film distribution" description="SSS Movies is a new production house making films and web series, and distributing films.">
   <section class="stage glow relative min-h-[calc(100svh-4.5rem)] overflow-hidden" id="stage">
     <div class="beam" aria-hidden="true"></div>
-    <div class="dim-layer"><img src="/logo.svg" width="640" height="468" alt="" /></div>
-    <div class="lit-layer"><img src="/logo.svg" width="640" height="468" alt="" /></div>
+    <div class="dim-layer"><img src="/logo.png" width="1100" height="615" alt="" /></div>
+    <div class="lit-layer"><img src="/logo.png" width="1100" height="615" alt="" /></div>
     <Image src={owner} alt="Srinivasa Krishnappa, founder of SSS Movies, dressed in white, seated on a park bench" class="hero-owner" loading="eager" fetchpriority="high" widths={[480, 960]} sizes="(min-width: 768px) 50vw, 100vw" />
     <p class="hero-name"><span class="font-display text-2xl uppercase md:text-3xl">Srinivasa Krishnappa</span><span class="text-sm font-semibold tracking-widest text-saffron uppercase">Founder · SSS Movies</span></p>
     <div class="hero-text absolute inset-x-0 bottom-0 flex flex-col gap-5 px-5 pt-24 pb-8 md:px-10 md:pb-12">
@@ -124,7 +124,7 @@ const faq = [
 
   <Filmstrip />
 
-  <section class="relative grid overflow-hidden bg-vermilion text-white md:grid-cols-2">
+  <section class="relative grid overflow-hidden bg-gold text-screen md:grid-cols-2">
     <div class="px-5 pt-16 md:px-10 md:py-28">
       <h2 class="font-display text-[clamp(3.4rem,8.5vw,8.5rem)] leading-[1.02] uppercase">We are just starting</h2>
       <p class="mt-6 max-w-[38ch] text-xl leading-relaxed">No past hits to repeat and no formula to follow. Come and meet the people behind the banner.</p>
@@ -150,8 +150,8 @@ const faq = [
         const r = stage.getBoundingClientRect()
         const x = (e.clientX - r.left) / r.width
         const y = (e.clientY - r.top) / r.height
-        stage.style.setProperty('--x', `${16 + x * 24}%`)
-        stage.style.setProperty('--y', `${34 + y * 24}%`)
+        stage.style.setProperty('--x', `${10 + x * 24}%`)
+        stage.style.setProperty('--y', `${12 + y * 20}%`)
         stage.style.setProperty('--tilt', `${(y - 0.5) * 8}deg`)
       })
       stage.addEventListener('pointerleave', () => ['--x', '--y', '--tilt'].forEach((p) => stage.style.removeProperty(p)))
