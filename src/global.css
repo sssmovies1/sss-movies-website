@@ -78,27 +78,36 @@
   details[open] > p { animation: light 0.3s ease-out; }
 
   @supports (animation-timeline: view()) {
-    .spot img, .rise { animation: emerge linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .screen { animation: warm linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
-    main section > h2, main section > div > h2, main section > p.font-display { animation: wipe linear both; animation-timeline: view(); animation-range: entry 10% cover 25%; }
-    .stage .dim-layer img, .stage .lit-layer img { animation: swell linear both; animation-timeline: scroll(); animation-range: 0 100svh; }
+    /* Timelines live in separate `html …` rules: the CSS minifier would otherwise fold them into the
+       `animation` shorthand, which browsers reject, and every scroll effect would silently die. */
+    .spot img, .rise { animation: emerge linear both; }
+    html .spot img, html .rise { animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .screen { animation: warm linear both; }
+    html .screen { animation-timeline: view(); animation-range: entry 20% cover 45%; }
+    main section > h2, main section > div > h2, main section > p.font-display { animation: wipe linear both; }
+    html main section > h2, html main section > div > h2, html main section > p.font-display { animation-timeline: view(); animation-range: entry 10% cover 25%; }
+    .stage .dim-layer img, .stage .lit-layer img { animation: swell linear both; }
+    html .stage .dim-layer img, html .stage .lit-layer img { animation-timeline: scroll(); animation-range: 0 100svh; }
 
     /* Drawings come alive as they enter. */
     .art { view-timeline: --art; }
-    .lamp, .ep, .ray, .lit { animation: linear both; animation-timeline: --art; animation-range: entry 20% cover 48%; }
+    .lamp, .ep, .ray, .lit { animation-duration: auto; animation-timing-function: linear; animation-fill-mode: both; }
+    html .lamp, html .ep, html .ray, html .lit { animation-timeline: --art; animation-range: entry 20% cover 48%; }
     .lamp { animation-name: light; }
     .ep { animation-name: deal; }
     .ray { animation-name: throw; transform-origin: 130px 400px; }
-    .lit { animation-name: light; animation-range: cover 34% cover 52%; }
+    .lit { animation-name: light; }
+    html .lit { animation-range: cover 34% cover 52%; }
 
     @media (min-width: 64rem) {
-      .strip { height: 260vh; }
-      .strip { view-timeline: --strip; }
+      .strip { height: 260vh; view-timeline: --strip; }
       .strip-stage { position: sticky; top: 4.5rem; height: calc(100svh - 4.5rem); padding-block: 0; }
       .strip-scroll { overflow: visible; }
-      .strip-track { animation: travel linear both; animation-timeline: --strip; animation-range: contain; }
+      .strip-track { animation: travel linear both; }
+      html .strip-track { animation-timeline: --strip; animation-range: contain; }
     }
   }
+
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
