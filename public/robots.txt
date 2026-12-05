@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sssmovies.in/sitemap.xml

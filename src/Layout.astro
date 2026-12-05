@@ -2,11 +2,95 @@
 import '@fontsource/anton/latin-400.css'
 import '@fontsource-variable/hanken-grotesk'
 import './global.css'
-import { email, instagram, pages, x } from './site'
+import { email, instagram, pages, siteName, twitterHandle, x, type FaqItem } from './site'
 
-interface Props { title: string; description: string }
-const { title, description } = Astro.props
+interface Props {
+  title: string
+  description: string
+  faq?: readonly FaqItem[]
+}
+const { title, description, faq } = Astro.props
 const here = Astro.url.pathname.replace(/\/$/, '') || '/'
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://sssmovies.in'
+const canonical = new URL(here, Astro.site).toString()
+const shareImage = new URL('/share.png', Astro.site).toString()
+const logoImage = new URL('/logo.png', Astro.site).toString()
+const currentLabel = pages.find(([href]) => href === here)?.[1] ?? title
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteOrigin}/#organization`,
+    name: siteName,
+    alternateName: ['ssS Movies', 'SSS Movies India'],
+    url: siteOrigin,
+    logo: {
+      '@type': 'ImageObject',
+      url: logoImage,
+      width: 1024,
+      height: 682,
+    },
+    image: shareImage,
+    email,
+    description: 'SSS Movies is an Indian film production house and film distributor founded by Srinivasa Krishnappa, producing Telugu and pan-India feature films and web series.',
+    founder: {
+      '@type': 'Person',
+      '@id': `${siteOrigin}/#founder`,
+      name: 'Srinivasa Krishnappa',
+      jobTitle: 'Founder & Owner',
+    },
+    sameAs: [instagram, x],
+    areaServed: 'IN',
+    knowsAbout: ['Telugu Cinema', 'Pan-India Films', 'Film Production', 'Web Series Production', 'Film Distribution'],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email,
+      contactType: 'customer service',
+      availableLanguage: ['English', 'Telugu'],
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}/#website`,
+    url: siteOrigin,
+    name: siteName,
+    publisher: { '@id': `${siteOrigin}/#organization` },
+    inLanguage: 'en-IN',
+  },
+  {
+    '@type': 'WebPage',
+    '@id': canonical,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { '@id': `${siteOrigin}/#website` },
+    about: { '@id': `${siteOrigin}/#organization` },
+    inLanguage: 'en-IN',
+  },
+]
+
+if (here !== '/') {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+      { '@type': 'ListItem', position: 2, name: currentLabel, item: canonical },
+    ],
+  })
+}
+
+if (faq?.length) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  })
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
 ---
 
 <!doctype html>
@@ -16,14 +100,28 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/'
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {/* Remove noindex when the client approves launch. */}
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/share.png', Astro.site)} />
-    <link rel="icon" href="/icon.png" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SSS Movies — Films, web series and film distribution" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={twitterHandle} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content="SSS Movies — Films, web series and film distribution" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <script type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
       try { if (sessionStorage.seen) document.documentElement.classList.add('seen'); sessionStorage.seen = 1 } catch {}
     </script>
@@ -32,7 +130,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/'
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-30 focus:bg-ivory focus:p-4 focus:text-screen">Skip to content</a>
     <header class="sticky top-0 z-20 flex h-18 items-center justify-between border-b-4 border-gold bg-screen px-5 md:px-10">
       <a href="/" class="flex items-center gap-3" aria-label="SSS Movies home">
-        <img src="/mark.png" width="100" height="42" alt="" />
+        <img src="/mark.png" width="90" height="50" alt="" />
         <span class="font-display text-xl tracking-[0.2em] text-brass uppercase">Movies</span>
       </a>
       <nav aria-label="Main" class="hidden gap-8 font-medium md:flex lg:gap-11">
@@ -53,7 +151,7 @@ const here = Astro.url.pathname.replace(/\/$/, '') || '/'
 
     <footer class="grid gap-12 bg-screen px-5 pt-16 pb-10 md:grid-cols-[2fr_1fr_1fr] md:px-10 md:pt-20">
       <div>
-        <img src="/logo.png" width="240" height="134" alt="SSS Movies" loading="lazy" />
+        <img src="/logo.png" width="240" height="160" alt="SSS Movies" loading="lazy" />
         <p class="mt-6 text-lg">Films, web series and film distribution.</p>
       </div>
       <nav aria-label="Footer" class="flex flex-col items-start">
