@@ -72,7 +72,7 @@
 @media (prefers-reduced-motion: no-preference) {
   html:not(.seen) .beam { animation: strike 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   html:not(.seen) .lit-layer { animation: light 0.8s 0.55s ease-out backwards; }
-  html:not(.seen) .hero-owner { animation: step-in 1.1s 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  html:not(.seen) .hero-owner { animation: step-in 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   html:not(.seen) .hero-text .line { animation: wipe 0.6s calc(0.9s + var(--n, 0) * 0.14s) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
   .hero-text .line:nth-of-type(3) { --n: 1; }
   .hero-text .line:nth-of-type(4) { --n: 2; }
@@ -116,7 +116,7 @@
 }
 @keyframes strike { from { scale: 0 1; opacity: 0; } }
 @keyframes light { from { opacity: 0; } }
-@keyframes step-in { from { opacity: 0; transform: translateY(5%); filter: brightness(0.1); } }
+@keyframes step-in { from { transform: translateY(2%); filter: brightness(0.35); } }
 @keyframes wipe { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -5% -10% 0); } }
 @keyframes emerge { from { transform: translateY(12%); filter: brightness(0.15); } to { transform: none; filter: brightness(1); } }
 @keyframes swell { to { transform: scale(1.18); } }

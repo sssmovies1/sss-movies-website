@@ -130,7 +130,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:z-30 focus:bg-ivory focus:p-4 focus:text-screen">Skip to content</a>
     <header class="sticky top-0 z-20 flex h-18 items-center justify-between border-b-4 border-gold bg-screen px-5 md:px-10">
       <a href="/" class="flex items-center gap-3" aria-label="SSS Movies home">
-        <img src="/mark.png" width="90" height="50" alt="" />
+        <img src="/mark.webp" width="90" height="50" alt="" fetchpriority="high" />
         <span class="font-display text-xl tracking-[0.2em] text-brass uppercase">Movies</span>
       </a>
       <nav aria-label="Main" class="hidden gap-8 font-medium md:flex lg:gap-11">
@@ -151,7 +151,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
     <footer class="grid gap-12 bg-screen px-5 pt-16 pb-10 md:grid-cols-[2fr_1fr_1fr] md:px-10 md:pt-20">
       <div>
-        <img src="/logo.png" width="240" height="160" alt="SSS Movies" loading="lazy" />
+        <img src="/logo.webp" width="240" height="160" alt="SSS Movies" loading="lazy" decoding="async" />
         <p class="mt-6 text-lg">Films, web series and film distribution.</p>
       </div>
       <nav aria-label="Footer" class="flex flex-col items-start">

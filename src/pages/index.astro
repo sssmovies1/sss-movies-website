@@ -38,9 +38,9 @@ const faq = [
 <Layout title="SSS Movies | Telugu & Pan-India Films, Web Series & Distribution" description="SSS Movies is an Indian film production house and film distributor founded by Srinivasa Krishnappa, producing Telugu and pan-India films and web series." {faq}>
   <section class="stage glow relative min-h-[calc(100svh-4.5rem)] overflow-hidden" id="stage">
     <div class="beam" aria-hidden="true"></div>
-    <div class="dim-layer"><img src="/logo.png" width="1024" height="682" alt="" /></div>
-    <div class="lit-layer"><img src="/logo.png" width="1024" height="682" alt="" /></div>
-    <Image src={owner} alt="Srinivasa Krishnappa, founder of SSS Movies, dressed in white, seated on a park bench" class="hero-owner" loading="eager" fetchpriority="high" widths={[480, 960]} sizes="(min-width: 768px) 50vw, 100vw" />
+    <div class="dim-layer"><img src="/logo.webp" width="1024" height="682" alt="" fetchpriority="low" decoding="async" /></div>
+    <div class="lit-layer"><img src="/logo.webp" width="1024" height="682" alt="" fetchpriority="low" decoding="async" /></div>
+    <Image src={owner} alt="Srinivasa Krishnappa, founder of SSS Movies, dressed in white, seated on a park bench" class="hero-owner" loading="eager" fetchpriority="high" decoding="sync" widths={[480, 640, 960]} quality={72} sizes="(min-width: 768px) 50vw, 100vw" />
     <p class="hero-name"><span class="font-display text-2xl uppercase md:text-3xl">Srinivasa Krishnappa</span><span class="text-sm font-semibold tracking-widest text-saffron uppercase">Founder · SSS Movies</span></p>
     <div class="hero-text absolute inset-x-0 bottom-0 flex flex-col gap-5 px-5 pt-24 pb-8 md:px-10 md:pb-12">
       <h1 class="font-display text-[clamp(3rem,6.6vw,6.5rem)] leading-[1.02] uppercase"><span class="sr-only">SSS Movies: </span><span class="line">Films.</span> <span class="line">Web series.</span> <span class="line">Distribution.</span></h1>
@@ -59,7 +59,7 @@ const faq = [
   </section>
 
   <section class="flex flex-col items-start gap-8 bg-teal px-5 py-16 text-ivory md:flex-row md:items-center md:gap-12 md:px-10 md:py-20">
-    <Image src={founder} alt="Srinivasa Krishnappa" widths={[300, 600]} sizes="18rem" class="aspect-[4/5] w-56 shrink-0 rounded-2xl object-cover shadow-[0_8px_0_var(--color-saffron)] md:w-72" />
+    <Image src={founder} alt="Srinivasa Krishnappa" widths={[288, 420, 600]} quality={75} sizes="18rem" class="aspect-[4/5] w-56 shrink-0 rounded-2xl object-cover shadow-[0_8px_0_var(--color-saffron)] md:w-72" />
     <div class="md:flex-1">
       <h2 class="rule">Founder &amp; owner</h2>
       <p class="mt-5 font-display text-[clamp(3rem,6vw,6rem)] leading-none text-saffron uppercase">Srinivasa Krishnappa</p>

@@ -39,7 +39,7 @@ const shots = [
     <h2 class="px-5 font-display text-5xl uppercase md:px-10 md:text-7xl">Off screen</h2>
     <div class="strip-scroll" tabindex="0" role="group" aria-label="Photos, scroll sideways">
       <ul class="strip-track">
-        {shots.map(([src, alt]) => <li><Image {src} {alt} width={600} loading="eager" decoding="async" fetchpriority="low" /></li>)}
+        {shots.map(([src, alt]) => <li><Image {src} {alt} width={600} quality={75} loading="lazy" decoding="async" fetchpriority="low" /></li>)}
       </ul>
     </div>
   </div>
