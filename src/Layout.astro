@@ -8,8 +8,9 @@ interface Props {
   title: string
   description: string
   faq?: readonly FaqItem[]
+  noindex?: boolean
 }
-const { title, description, faq } = Astro.props
+const { title, description, faq, noindex } = Astro.props
 const here = Astro.url.pathname.replace(/\/$/, '') || '/'
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://sssmovies.in'
 const canonical = new URL(here, Astro.site).toString()
@@ -54,6 +55,7 @@ const graph: Record<string, unknown>[] = [
     '@id': `${siteOrigin}/#website`,
     url: siteOrigin,
     name: siteName,
+    alternateName: ['sssmovies.in', 'SSS Movies India'],
     publisher: { '@id': `${siteOrigin}/#organization` },
     inLanguage: 'en-IN',
   },
@@ -100,7 +102,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
@@ -119,8 +121,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
     <meta name="twitter:image:alt" content="SSS Movies — Films, web series and film distribution" />
-    <link rel="icon" type="image/png" href="/icon.png" />
-    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
       try { if (sessionStorage.seen) document.documentElement.classList.add('seen'); sessionStorage.seen = 1 } catch {}
